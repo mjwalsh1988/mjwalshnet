@@ -46,7 +46,7 @@ export const STATIC_PAGES = {
     path: "/resume",
     title: "Resume",
     description:
-      "My work history from freelance development at 14 through Hostgator, my own hosting company, two Director of Technology roles, and JWeis Marketing today.",
+      "My work history from freelance development at 14 through Hostgator, my own hosting company, two Director of Technology roles, and JWeis Marketing.",
     eyebrow: "Resume",
   },
   projects: {

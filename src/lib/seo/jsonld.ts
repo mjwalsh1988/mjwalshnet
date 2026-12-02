@@ -16,7 +16,6 @@ export function person(): JsonLd {
     url: SITE.url,
     image: PORTRAIT,
     jobTitle: "Full-Stack Developer and Automation / AI Specialist",
-    worksFor: { "@type": "Organization", name: "JWeis Marketing", url: "https://jweis.com" },
     homeLocation: { "@type": "Place", name: "Fort Wayne, Indiana" },
     sameAs: SOCIAL.map((s) => s.href),
     knowsAbout: [

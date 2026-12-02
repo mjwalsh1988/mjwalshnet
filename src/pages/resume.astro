@@ -31,7 +31,9 @@ const { basics } = resume;
       <p class="eyebrow">Resume</p>
       <h1>{basics.name}</h1>
       <p class="resume__label">{basics.label}</p>
-      <p class="resume__open">I am open to {resume.openTo.join(" and ")} roles.</p>
+      <p class="resume__open">
+        I am looking for work in {new Intl.ListFormat("en-US").format(resume.openTo)}.
+      </p>
       <ul class="resume__contact" aria-label="Contact and profiles">
         <li>
           {basics.location.city}, {basics.location.region}

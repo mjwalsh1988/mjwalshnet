@@ -11,23 +11,23 @@ const { title, items } = Astro.props;
 ---
 
 <section class="facts" aria-labelledby="facts-title">
-  <h2 id="facts-title" class="eyebrow">{title}</h2>
+  <h2 id="facts-title" class="eyebrow">
+    {title}
+  </h2>
   <dl class="facts__list">
-    {
-      items.map((item) => (
-        <div class="facts__item">
-          <dt>{item.label}</dt>
-          <dd>
-            <span class="facts__value" data-metric-value={item.key}>
-              {item.value}
-            </span>
-            <span class="facts__source" data-metric-source={item.key}>
-              Source: {item.source}
-            </span>
-          </dd>
-        </div>
-      ))
-    }
+    {items.map((item) => (
+      <div class="facts__item">
+        <dt>{item.label}</dt>
+        <dd>
+          <span class="facts__value" data-metric-value={item.key}>
+            {item.value}
+          </span>
+          <span class="facts__source" data-metric-source={item.key}>
+            Source: {item.source}
+          </span>
+        </dd>
+      </div>
+    ))}
   </dl>
 </section>
 

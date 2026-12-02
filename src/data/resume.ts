@@ -24,7 +24,7 @@ export const resume = {
     email: "[MICHAEL: the email address you want on the resume]",
     url: "https://mjwalsh.net",
     summary:
-      "[MICHAEL: three or four sentences in your own words: twenty years in software counting freelance work since you were 14, two Director of Technology roles, a hosting company you founded and sold, and what you do now at JWeis. Say plainly that you are open to Director of Technology and full-stack roles.]",
+      "[MICHAEL: three or four sentences in your own words: twenty years in software counting freelance work since you were 14, two Director of Technology roles, a hosting company you founded and sold, and your two years at JWeis, which ended in December 2026. Say plainly that you are looking for work in engineering, development, AI implementation and automation, marketing or SEO.]",
     location: { city: "Fort Wayne", region: "Indiana", countryCode: "US" },
     profiles: [
       {
@@ -35,16 +35,17 @@ export const resume = {
       { network: "GitHub", username: "mjwalsh1988", url: "https://github.com/mjwalsh1988" },
     ],
   },
-  openTo: ["Director of Technology", "Full-stack developer"],
+  openTo: ["engineering", "development", "AI implementation and automation", "marketing", "SEO"],
   work: [
     {
       name: "JWeis Marketing",
       position: "Full-Stack Developer and Automation / AI Specialist",
       location: "Remote",
       startDate: "2024-10",
-      summary: "[MICHAEL: what you actually do at JWeis now, in your words]",
+      endDate: "2026-12",
+      summary: "[MICHAEL: what you did at JWeis, in your words]",
       highlights: [
-        "[MICHAEL: one concrete thing you built or run at JWeis, with a real number if you have one]",
+        "[MICHAEL: one concrete thing you built or ran at JWeis, with a real number if you have one]",
       ],
       url: "https://jweis.com",
     },

@@ -30,11 +30,6 @@ exports[`JSON-LD builders > a blog post 1`] = `
         "https://gridironsites.com",
       ],
       "url": "https://mjwalsh.net",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "JWeis Marketing",
-        "url": "https://jweis.com",
-      },
     },
     {
       "@id": "https://mjwalsh.net/#website",
@@ -136,11 +131,6 @@ exports[`JSON-LD builders > a plain page 1`] = `
         "https://gridironsites.com",
       ],
       "url": "https://mjwalsh.net",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "JWeis Marketing",
-        "url": "https://jweis.com",
-      },
     },
     {
       "@id": "https://mjwalsh.net/#website",
@@ -210,11 +200,6 @@ exports[`JSON-LD builders > a project page 1`] = `
         "https://gridironsites.com",
       ],
       "url": "https://mjwalsh.net",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "JWeis Marketing",
-        "url": "https://jweis.com",
-      },
     },
     {
       "@id": "https://mjwalsh.net/#website",
@@ -302,11 +287,6 @@ exports[`JSON-LD builders > every page carries the Person and WebSite graph 1`] 
         "https://gridironsites.com",
       ],
       "url": "https://mjwalsh.net",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "JWeis Marketing",
-        "url": "https://jweis.com",
-      },
     },
     {
       "@id": "https://mjwalsh.net/#website",
@@ -361,11 +341,6 @@ exports[`JSON-LD builders > the about page 1`] = `
         "https://gridironsites.com",
       ],
       "url": "https://mjwalsh.net",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "JWeis Marketing",
-        "url": "https://jweis.com",
-      },
     },
     {
       "@id": "https://mjwalsh.net/#website",
