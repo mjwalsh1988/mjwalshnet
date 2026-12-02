@@ -63,17 +63,11 @@ const page = STATIC_PAGES.colophon;
             Astro builds every page to plain HTML at deploy; a post page carries no framework code
             at all.
           </li>
+          <li>Vercel hosts it and runs the one small function behind the contact form.</li>
+          <li>Supabase holds a backup of contact messages. Every table has row level security.</li>
           <li>
-            Vercel hosts it and runs the two small functions (the contact form and the newsletter
-            signup).
-          </li>
-          <li>
-            Supabase holds a backup of contact messages and the newsletter mirror. Every table has
-            row level security.
-          </li>
-          <li>
-            Resend sends the contact mail. Buttondown runs the newsletter. Giscus, built on GitHub
-            Discussions, handles comments and loads only when you ask for it.
+            Resend sends the contact mail. Giscus, built on GitHub Discussions, handles comments and
+            loads only when you ask for it.
           </li>
           <li>
             Google Analytics 4 counts visits, loaded after the page is interactive, with no

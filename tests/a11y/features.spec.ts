@@ -122,19 +122,7 @@ test.describe("working by ear", () => {
   });
 });
 
-test.describe("newsletter and comments", () => {
-  test("the subscribe form explains when the newsletter is not live", async ({ page }) => {
-    await page.goto("/blog");
-    await page.getByRole("textbox", { name: "Your email address" }).fill("reader@example.com");
-    const response = page.waitForResponse((r) => r.url().endsWith("/api/subscribe"));
-    await page.getByRole("button", { name: "Subscribe" }).click();
-    const res = await response;
-    expect([200, 503]).toContain(res.status());
-    const status = page.locator("[data-subscribe-status]");
-    await expect(status).not.toBeEmpty();
-    await expect(status).toBeFocused();
-  });
-
+test.describe("comments", () => {
   test("the comments section says comments are coming until Giscus is configured", async ({
     page,
   }) => {

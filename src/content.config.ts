@@ -48,7 +48,7 @@ const posts = defineCollection({
         canonical: z.url().optional(),
         /** Plain-language summary shown at the top of long technical posts (section 9.3). */
         summary: z.string().optional(),
-        /** Turn comments or the newsletter prompt off for one post. */
+        /** Turn comments off for one post. */
         comments: z.boolean().default(true),
       })
       .refine((p) => !p.hero || Boolean(p.heroAlt), {

@@ -1,8 +1,7 @@
 ---
 // Post page: eyebrow with category, date and reading time; the title; an
 // optional plain-language summary; the table of contents; the prose; series
-// navigation; related posts; the author box. Comments and the newsletter
-// prompt arrive in Phase 4 through the slots.
+// navigation; related posts; the author box; webmentions and comments.
 import { render } from "astro:content";
 import Base from "./Base.astro";
 import AuthorBox from "../components/content/AuthorBox.astro";
@@ -13,7 +12,6 @@ import TableOfContents from "../components/content/TableOfContents.astro";
 import Webmentions from "../components/content/Webmentions.astro";
 import AudioPlayer from "../components/islands/AudioPlayer.astro";
 import Comments from "../components/islands/Comments.astro";
-import SubscribeForm from "../components/islands/SubscribeForm.astro";
 import { getMentions } from "../lib/webmentions";
 import { mdxComponents } from "../components/content/mdx-components";
 import {
@@ -165,7 +163,6 @@ const jsonLd = [
         </nav>
       )}
       <slot name="after-content" />
-      <SubscribeForm />
       <AuthorBox />
       <Webmentions mentions={mentions} />
       {post.data.comments && <Comments term={path} />}

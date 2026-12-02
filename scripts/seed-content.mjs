@@ -174,8 +174,8 @@ const projects = [
     status: "this site",
     stack: [
       ["Astro", "Static pages, content collections, the image and font pipelines"],
-      ["Supabase", "Contact form backup, newsletter mirror"],
-      ["Vercel", "Hosting, the contact and newsletter functions"],
+      ["Supabase", "Contact form backup"],
+      ["Vercel", "Hosting and the contact form function"],
       ["Resend", "Contact form mail"],
       ["Google Analytics 4", "Traffic, loaded after the page is interactive"],
     ],

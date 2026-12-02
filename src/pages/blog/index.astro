@@ -2,7 +2,6 @@
 import Base from "../../layouts/Base.astro";
 import CategoryGroups from "../../components/content/CategoryGroups.astro";
 import PostCard from "../../components/content/PostCard.astro";
-import SubscribeForm from "../../components/islands/SubscribeForm.astro";
 import { getChapters, getPosts } from "../../lib/content";
 import { STATIC_PAGES } from "../../lib/pages";
 import { webPage } from "../../lib/seo/jsonld";
@@ -56,7 +55,6 @@ const latest = posts.slice(0, 20);
         <PostCard post={post} />
       ))}
     </section>
-    <SubscribeForm />
   </div>
 </Base>
 

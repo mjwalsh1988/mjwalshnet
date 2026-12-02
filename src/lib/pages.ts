@@ -102,7 +102,7 @@ export const STATIC_PAGES = {
     path: "/privacy",
     title: "Privacy",
     description:
-      "What this site collects and why, in plain words: contact messages, newsletter emails and Google Analytics. Where it is stored and how to ask for deletion.",
+      "What this site collects and why, in plain words: contact messages and Google Analytics. Where it is stored and how to ask for deletion.",
     eyebrow: "Privacy",
   },
   keyboard: {

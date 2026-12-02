@@ -38,7 +38,9 @@ const { basics } = resume;
         <li>
           {basics.location.city}, {basics.location.region}
         </li>
-        <li>{basics.email}</li>
+        <li>
+          <a href={`mailto:${basics.email}`}>{basics.email}</a>
+        </li>
         <li>
           <a href={basics.url}>mjwalsh.net</a>
         </li>
@@ -95,9 +97,7 @@ const { basics } = resume;
           <li class="resume__job">
             <div class="resume__dates mono">{p.roles.join(", ")}</div>
             <div>
-              <h3 class="resume__position">
-                <a href={p.url}>{p.name}</a>
-              </h3>
+              <h3 class="resume__position">{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
               <p class="resume__summary">{p.description}</p>
             </div>
           </li>

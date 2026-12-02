@@ -238,3 +238,9 @@ Removed: src/lib/metrics, src/pages/api/metrics.ts, scripts/snapshot-metrics.ts,
 - Decision: the speech rate is a measured figure. NVDA's oneCore driver maps rate 0 to 100 onto 0.5 to 1.5 times the voice's speed with rate boost off, so rate 70 is 1.2 times. Microsoft David read a 255-word passage at that speed in 68.5 seconds: 223 words a minute, shown as 220.
 - The test count is still written in by scripts/postbuild.mjs after each build.
 - CRON_SECRET stays because the contact form uses it as the IP hash salt. The site_metrics table stays in Supabase, unused.
+
+## Newsletter removed (2026-12-02)
+
+Michael does not want to run a newsletter for now. Removed the subscribe form (blog index and every post), src/pages/api/subscribe.ts, the Buttondown variable, the privacy page's newsletter section and the mentions in the colophon and the mjwalsh.net project page. The subscribers table stays in Supabase, unused. The plan's newsletter sections are history.
+
+The same day: the December now entry and the about, resume, uses, story and projects copy were written, with the resume condensed from LinkedIn at Michael's request, and JWeis set to end in December 2026.

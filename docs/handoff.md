@@ -148,10 +148,9 @@ Total: 126. The home page Dusk section also shows "one real number with its sour
 Copy .env.example to .env for local work. Production values go in the Vercel project settings. Every feature runs without its key: the code logs one line and degrades as described.
 
 - SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY: src/lib/server/supabase.ts (publicClient). Nothing reads through the public client since the live numbers were removed on 2026-12-02; SUPABASE_URL is still needed by the secret client.
-- SUPABASE_SECRET_KEY: src/lib/server/supabase.ts (secretClient), used by src/pages/api/contact.ts (rate limit and backup row) and src/pages/api/subscribe.ts (subscriber mirror). Server only. Without it those writes are skipped.
+- SUPABASE_SECRET_KEY: src/lib/server/supabase.ts (secretClient), used by src/pages/api/contact.ts (rate limit and backup row). Server only. Without it those writes are skipped. The newsletter and its subscribe function were removed on 2026-12-02; the subscribers table is still in Supabase, unused.
 - RESEND_API_KEY and CONTACT_TO_EMAIL: src/pages/api/contact.ts. Without them messages are stored in Supabase only; without Supabase too, the form answers "not connected yet" and nothing is lost silently.
 - TURNSTILE_SECRET_KEY and PUBLIC_TURNSTILE_SITE_KEY: src/pages/api/contact.ts and src/components/islands/ContactForm.astro. Without them the widget is not rendered and the honeypot plus rate limit stand alone.
-- BUTTONDOWN_API_KEY: src/pages/api/subscribe.ts. Without it the form says the newsletter is not live yet.
 - CRON_SECRET: any long random string. src/pages/api/contact.ts uses it to salt the contact form IP hash. The name is left over from the metrics cron, which was removed on 2026-12-02.
 - INDEXNOW_KEY: reserved for the post-deploy ping (Phase 5). The key file goes in public/ under the key name.
 - PUBLIC_SITE_URL: src/lib/site.ts, canonical URLs, feeds and the analytics host check. Defaults to https://mjwalsh.net.
@@ -166,7 +165,7 @@ Copy .env.example to .env for local work. Production values go in the Vercel pro
 5. Supabase: the migrations are already applied to the Mjwalsh.net project (ref kavssklkhapzsdvkuwii). Copy the project URL, the publishable key and the secret key from the API settings into the three variables. New key names only.
 6. Resend: verify the mjwalsh.net domain in Resend so mail can be sent from no-reply@mjwalsh.net, then create an API key and set CONTACT_TO_EMAIL to the address you want messages at.
 7. Turnstile: create a widget for mjwalsh.net in the Cloudflare dashboard and copy the site key and secret key.
-8. Buttondown: create the newsletter and copy the API key.
+8. Buttondown: not needed. The newsletter was removed on 2026-12-02.
 9. Search Console: no service account is needed any more; the site no longer pulls figures from it.
 10. Giscus: turn on Discussions in the repository, run through giscus.app, and put the four values into GISCUS in src/lib/site.ts. They are public, not secrets.
 11. Webmentions: sign in at webmention.io with the site (it needs the rel="me" links, which are in the footer) so mentions start arriving; the head already carries the webmention link.
@@ -198,7 +197,6 @@ Log each pass with its date in src/data/a11y-log.ts under manualPasses, and each
 - Reduced motion on: the home ground does not move; the bands are static gradients.
 - The screen reader view on every page, compared with NVDA.
 - The contact form with keys set: a real message arrives by mail and in Supabase; the Turnstile widget works by keyboard.
-- The newsletter form with the Buttondown key set: a confirmation mail arrives.
 - Print the resume page to PDF from the browser and compare with /resume.pdf.
 
 ## 6. Things the build could not do, for your list

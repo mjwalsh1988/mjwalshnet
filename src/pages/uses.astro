@@ -1,6 +1,6 @@
 ---
-// The uses page (section 4.1): the tools of a blind developer. Structure here,
-// the words from the interview. The sections follow the plan's list.
+// The uses page (section 4.1): the tools of a blind developer. The hardware and
+// software facts were read from Michael's machine on 2026-12-02; he edits from here.
 import Base from "../layouts/Base.astro";
 import { STATIC_PAGES } from "../lib/pages";
 import { webPage } from "../lib/seo/jsonld";
@@ -11,42 +11,83 @@ const sections = [
   {
     id: "screen-reader",
     title: "Screen reader",
-    prompt:
-      "which screen reader, which voice and speed, the settings that matter, what you do when it fails",
+    body: [
+      "NVDA, which is free and open source. It reads me everything: code, terminal output, web pages, this sentence.",
+      "The voice is Microsoft David, one of the voices built into Windows, with the rate at 70 and rate boost off. I timed it at about 220 words a minute. Ordinary conversation runs near 150.",
+      "When NVDA crashes, I restart it. That is the whole procedure.",
+    ],
   },
-  { id: "keyboard", title: "Keyboard", prompt: "the keyboard, why it, the shortcuts you live in" },
+  {
+    id: "magnifier",
+    title: "Magnifier",
+    body: [
+      "I have a little sight left, so I also use the magnifier built into Windows, set to around 500 percent. At that zoom I can make out one small section of the screen at a time.",
+      "It is slow for reading, and I leave that to NVDA. I use it for the things a screen reader can't tell me, such as how a layout sits on the page.",
+    ],
+  },
+  {
+    id: "keyboard",
+    title: "Keyboard",
+    body: [
+      "A Logitech G513 mechanical keyboard. Nearly everything I do goes through it. NVDA has a key command for almost every job, and a keyboard never asks me to find a pointer on the screen.",
+    ],
+  },
   {
     id: "editor",
     title: "Editor",
-    prompt: "the editor, the extensions, how you navigate a file by ear",
+    body: [
+      "I spend far less time in an editor than I used to. Claude Code makes most of the edits from the terminal, and I read its replies in Notepad. When I need to open a file myself, I use Cursor.",
+    ],
   },
   {
     id: "terminal",
     title: "Terminal",
-    prompt: "the terminal and shell, how you read long output, what you alias",
+    body: [
+      "PowerShell on Windows 11. Most of my working day happens here, because this is where Claude Code runs.",
+      "I don't read long replies in the terminal. They go to Notepad as plain text, which the section on hooks explains.",
+    ],
   },
   {
     id: "claude-code",
     title: "Claude Code",
-    prompt:
-      "how Claude Code fits the day: what you ask it to do, what you never let it do, how you review its work by ear",
+    body: [
+      "Claude Code does most of my typing. I describe what I want, and it writes the code, runs the tests and reports back.",
+      "It works under standing rules I wrote. It answers in plain text. It ends every task with the same short report: the files it touched, what it finished, how it checked the work and anything that worries it. It never signs my commits. I listen to every report before I accept the work.",
+    ],
   },
   {
     id: "hooks",
     title: "The hooks that turn markdown into plain text",
-    prompt:
-      "the Stop hook and markdown-to-text script that strip markdown before it reaches the clipboard or Notepad, and why punctuation read aloud is noise",
+    body: [
+      "Markdown is noise through a screen reader. NVDA reads every pound sign, asterisk and backtick out loud, and a reply full of formatting takes twice as long to hear.",
+      "So a hook runs each time Claude Code finishes a reply. A small script strips the Markdown down to plain text, copies it to the clipboard and opens it in Notepad, where I can go through it at my own pace. Code blocks keep their code exactly as written. Only the fence marks around them go.",
+    ],
   },
   {
     id: "hardware",
     title: "Hardware",
-    prompt: "the machine, the headphones, anything braille, the phone",
+    body: [
+      "A desktop PC running Windows 11, with an Intel Core i7-9700K, 32 GB of memory and an NVIDIA RTX 2060.",
+      "Three 27-inch ASUS MX27AQ monitors. They keep me organized: one for terminals, one for browsers, and one for everything else, including music. I always know which screen a thing is on before I zoom in on it.",
+      "For sound, a SteelSeries Arctis 7+ wireless headset and a set of Razer Nommo Chroma speakers. NVDA talks through one or the other all day.",
+      "A Logitech G403 mouse, for the times the magnifier needs pointing. No braille display. I don't read braille.",
+    ],
+  },
+  {
+    id: "phone",
+    title: "Phone",
+    body: [
+      "The current iPhone Pro Max, with VoiceOver. I switch the speech bar on and off depending on the situation.",
+      "I also use Zoom, the magnifier built into iOS, the same way I use the one in Windows.",
+    ],
   },
   {
     id: "testing",
     title: "Testing by ear",
-    prompt:
-      "how you test a page: the keyboard pass, NVDA with Firefox and Chrome, VoiceOver on the phone",
+    body: [
+      "Automated checks run first. On this site that means axe and keyboard tests in Playwright on every page. They catch the mechanical mistakes, such as a missing label or a color pair with too little contrast.",
+      "Then I listen. I open the page in Chrome and Firefox with NVDA and go through it the way a visitor with a screen reader would. If it sounds wrong, it is wrong, whatever the automated checks say.",
+    ],
   },
 ];
 ---
@@ -64,8 +105,8 @@ const sections = [
       <p class="eyebrow">Uses</p>
       <h1>The tools of a blind developer</h1>
       <p class="uses__lead measure">
-        [MICHAEL: two or three sentences on why this page exists: searches for a blind developer
-        setup find almost nothing good, so here is yours, kept current.]
+        Search for a blind developer's setup and you find very little, and most of it is old. This
+        is mine. I update it when something changes.
       </p>
       <nav class="uses__toc" aria-label="Sections on this page">
         <ol>
@@ -81,12 +122,14 @@ const sections = [
       {sections.map((s) => (
         <section class="uses__section" aria-labelledby={s.id}>
           <h2 id={s.id}>{s.title}</h2>
-          <p>[MICHAEL: {s.prompt}]</p>
+          {s.body.map((p) => (
+            <p>{p}</p>
+          ))}
         </section>
       ))}
     </div>
     <p class="uses__updated mono">
-      Last updated <time datetime="2026-10-21">2026-10-21</time>.
+      Last updated <time datetime="2026-12-02">2026-12-02</time>.
     </p>
   </article>
 </Base>
@@ -130,6 +173,9 @@ const sections = [
     font-size: var(--step-2);
     margin-bottom: var(--space-3);
     scroll-margin-top: var(--space-6);
+  }
+  .uses__section p + p {
+    margin-top: var(--space-3);
   }
   .uses__updated {
     margin-top: var(--space-8);
