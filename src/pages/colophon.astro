@@ -64,12 +64,12 @@ const page = STATIC_PAGES.colophon;
             at all.
           </li>
           <li>
-            Vercel hosts it and runs the two small functions (the contact form and the metrics job)
-            and the nightly cron.
+            Vercel hosts it and runs the two small functions (the contact form and the newsletter
+            signup).
           </li>
           <li>
-            Supabase holds the live numbers, a backup of contact messages and the newsletter mirror.
-            Every table has row level security.
+            Supabase holds a backup of contact messages and the newsletter mirror. Every table has
+            row level security.
           </li>
           <li>
             Resend sends the contact mail. Buttondown runs the newsletter. Giscus, built on GitHub

@@ -1,12 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": false,
-  "crons": [
-    {
-      "path": "/api/metrics",
-      "schedule": "0 6 * * *"
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",

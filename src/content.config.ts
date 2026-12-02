@@ -89,8 +89,6 @@ const projects = defineCollection({
             source: z.string(),
             /** Omit for a fixed figure, such as a launch-window total, that never needs refreshing. */
             asOf: z.coerce.date().optional(),
-            /** Key in site_metrics when the figure is live (section 6.6). */
-            metricKey: z.string().optional(),
           }),
         )
         .default([]),

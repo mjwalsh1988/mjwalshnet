@@ -147,14 +147,12 @@ Total: 126. The home page Dusk section also shows "one real number with its sour
 
 Copy .env.example to .env for local work. Production values go in the Vercel project settings. Every feature runs without its key: the code logs one line and degrades as described.
 
-- SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY: src/lib/server/supabase.ts (publicClient) and src/lib/metrics for the build-time read of site_metrics_public; scripts/snapshot-metrics.ts. Without them the build uses src/data/metrics-snapshot.json and says so.
-- SUPABASE_SECRET_KEY: src/lib/server/supabase.ts (secretClient), used by src/pages/api/contact.ts (rate limit and backup row), src/pages/api/subscribe.ts (subscriber mirror) and src/pages/api/metrics.ts (upsert). Server only. Without it those writes are skipped.
+- SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY: src/lib/server/supabase.ts (publicClient). Nothing reads through the public client since the live numbers were removed on 2026-12-02; SUPABASE_URL is still needed by the secret client.
+- SUPABASE_SECRET_KEY: src/lib/server/supabase.ts (secretClient), used by src/pages/api/contact.ts (rate limit and backup row) and src/pages/api/subscribe.ts (subscriber mirror). Server only. Without it those writes are skipped.
 - RESEND_API_KEY and CONTACT_TO_EMAIL: src/pages/api/contact.ts. Without them messages are stored in Supabase only; without Supabase too, the form answers "not connected yet" and nothing is lost silently.
 - TURNSTILE_SECRET_KEY and PUBLIC_TURNSTILE_SITE_KEY: src/pages/api/contact.ts and src/components/islands/ContactForm.astro. Without them the widget is not rendered and the honeypot plus rate limit stand alone.
 - BUTTONDOWN_API_KEY: src/pages/api/subscribe.ts. Without it the form says the newsletter is not live yet.
-- GSC_SERVICE_ACCOUNT_JSON: src/pages/api/metrics.ts, the whole service account JSON on one line. The account needs read access to the ffbeacon.com property in Search Console. Without it the Search Console figures are not refreshed.
-- CRON_SECRET: src/pages/api/metrics.ts refuses every call without it; Vercel sends it as a bearer token with the cron. It also salts the contact form IP hash.
-- VERCEL_DEPLOY_HOOK_URL: src/pages/api/metrics.ts posts to it after a successful refresh so the new numbers are baked into the pages.
+- CRON_SECRET: any long random string. src/pages/api/contact.ts uses it to salt the contact form IP hash. The name is left over from the metrics cron, which was removed on 2026-12-02.
 - INDEXNOW_KEY: reserved for the post-deploy ping (Phase 5). The key file goes in public/ under the key name.
 - PUBLIC_SITE_URL: src/lib/site.ts, canonical URLs, feeds and the analytics host check. Defaults to https://mjwalsh.net.
 - PUBLIC_GA_MEASUREMENT_ID: src/components/site/Analytics.astro. Defaults to G-1HNN2M5MQ1, which is public. The tag loads only on the production host or with ?analytics=on.
@@ -163,13 +161,13 @@ Copy .env.example to .env for local work. Production values go in the Vercel pro
 
 1. In the Vercel dashboard, create the project from the GitHub repository. Framework: Astro. Build command: npm run build. Output is the Build Output API folder the adapter writes; no override is needed. Node version 22.
 2. Add the mjwalsh.net domain and the www redirect to it. The code assumes trailing slashes are never used; vercel.json sets that.
-3. Create a deploy hook (Settings, Git, Deploy Hooks) for the production branch and copy its URL into VERCEL_DEPLOY_HOOK_URL.
-4. Add every variable from section 2 in Settings, Environment Variables. Vercel generates CRON_SECRET for you if you add a cron; otherwise set any long random string. The cron in vercel.json calls /api/metrics every day at 06:00 UTC.
+3. No deploy hook or cron is needed: the metrics job was removed on 2026-12-02.
+4. Add every variable from section 2 in Settings, Environment Variables. Set CRON_SECRET to any long random string.
 5. Supabase: the migrations are already applied to the Mjwalsh.net project (ref kavssklkhapzsdvkuwii). Copy the project URL, the publishable key and the secret key from the API settings into the three variables. New key names only.
 6. Resend: verify the mjwalsh.net domain in Resend so mail can be sent from no-reply@mjwalsh.net, then create an API key and set CONTACT_TO_EMAIL to the address you want messages at.
 7. Turnstile: create a widget for mjwalsh.net in the Cloudflare dashboard and copy the site key and secret key.
 8. Buttondown: create the newsletter and copy the API key.
-9. Search Console: create a service account in Google Cloud, give its email read access to the ffbeacon.com property, download its JSON key, and paste the JSON on one line into GSC_SERVICE_ACCOUNT_JSON.
+9. Search Console: no service account is needed any more; the site no longer pulls figures from it.
 10. Giscus: turn on Discussions in the repository, run through giscus.app, and put the four values into GISCUS in src/lib/site.ts. They are public, not secrets.
 11. Webmentions: sign in at webmention.io with the site (it needs the rel="me" links, which are in the footer) so mentions start arriving; the head already carries the webmention link.
 12. Google Analytics: set data retention to 14 months in the property admin, and link Search Console at launch.
@@ -185,7 +183,6 @@ Copy .env.example to .env for local work. Production values go in the Vercel pro
 - npm run test: unit tests (Vitest). npm run test:a11y: axe, keyboard and feature tests (Playwright, needs a build:test first). npm run test:e2e: the size budgets. npm run lhci: Lighthouse CI on every route.
 - npm run check:html: html-validate over the built pages. npm run check:contrast: the token and arc sampler. npm run check:writing: the writing checker; add --placeholders to list every placeholder.
 - npm run build:pdf: regenerate resume.pdf from the built resume page (run after editing src/data/resume.ts, then commit public/resume.pdf). npm run capture:screenshots: recapture the project screenshots.
-- npx tsx scripts/snapshot-metrics.ts: refresh the committed metrics snapshot from Supabase.
 - node scripts/count-tests.mjs: print the test count. Nothing to do by hand: every build counts the tests after the pages exist and writes the figure into the home page (scripts/postbuild.mjs). A production build counts fewer than CI, because the budget tests run once per built page and drafts are not built.
 - npm run db:new, db:push, db:types: Supabase migrations and types, as before.
 
@@ -206,8 +203,9 @@ Log each pass with its date in src/data/a11y-log.ts under manualPasses, and each
 
 ## 6. Things the build could not do, for your list
 
-- Sleeper leagues synced this season: no source this site can reach. If FF Beacon exposes a count (a view or an endpoint), add a provider in src/pages/api/metrics.ts next to searchConsole.
-- The FF Beacon impressions figure in the snapshot is 73,908, pulled by hand from Search Console on 2026-10-21. The metrics job keeps it current once the service account exists. The SEO post's draft title and folder still say 69,885 from the plan; change the title to the live number on the day it is published.
+- The home page strip "Working by ear" replaced the live numbers on 2026-12-02. Its facts are typed into src/components/home/Dusk.astro. The speech rate (220 words a minute) was measured at NVDA rate 70 with the Microsoft David voice and rate boost off; measure again and edit it there if the rate, voice or rate boost changes.
+- The site_metrics table and its public view still exist in Supabase and are unused. Drop them with a new migration whenever you like; nothing reads them.
+- The SEO post's draft title and folder still say 69,885 from the plan; change the title to the Search Console number on the day it is published.
 - No recording exists yet, so listen mode offers only the synthetic voice. Add audio to a chapter or post's frontmatter (src, voice, duration) and drop the file in public/audio.
 - The NVDA pass of the primitives is yours; the automated checks stand in until then.
 - pa11y-ci from the plan is not installed; axe through Playwright, html-validate and Lighthouse cover the same ground. Add it in Phase 5 if you want the second opinion.

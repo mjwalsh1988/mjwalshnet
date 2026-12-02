@@ -11,7 +11,7 @@ const vercelStatic = path.join(".vercel", "output", "static");
 
 // The number of automated tests can only be counted once the pages exist,
 // because Playwright lists one budget test per built page. It replaces the
-// snapshot figure the build rendered. If counting fails the snapshot stays.
+// fallback figure the build rendered. If counting fails the fallback stays.
 function htmlFiles(dir, out = []) {
   if (!existsSync(dir)) return out;
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -23,17 +23,8 @@ function htmlFiles(dir, out = []) {
 }
 try {
   const counts = countTests();
-  const today = new Date();
-  const iso = today.toISOString().slice(0, 10);
-  const long = new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  }).format(today);
   const value = new Intl.NumberFormat("en-US").format(counts.total);
-  const source = `Source: This repository, ${counts.playwright} Playwright tests and ${counts.unit} unit tests, counted at build, as of <time datetime="${iso}">${long}</time>`;
-  const shortSource = "Source: This repository, counted at build";
+  const source = "Source: This repository, counted at build";
   let patched = 0;
   for (const file of [...htmlFiles(path.join("dist", "client")), ...htmlFiles(vercelStatic)]) {
     const html = readFileSync(file, "utf8");
@@ -45,9 +36,7 @@ try {
       )
       .replace(
         /(<span[^>]*data-metric-source="automated_tests"[^>]*>)[\s\S]*?(<\/span>)/,
-        // The compact strip on the home page keeps to a short source line.
-        (_match, open, close) =>
-          `${open}${open.includes("data-compact") ? shortSource : source}${close}`,
+        `$1${source}$2`,
       );
     writeFileSync(file, next);
     patched += 1;
@@ -55,7 +44,7 @@ try {
   console.log(`postbuild: ${counts.total} automated tests, written into ${patched} pages`);
 } catch (error) {
   console.warn(
-    `postbuild: could not count the tests (${error.message}); the snapshot figure stays`,
+    `postbuild: could not count the tests (${error.message}); the fallback figure stays`,
   );
 }
 

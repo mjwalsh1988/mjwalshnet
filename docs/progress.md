@@ -227,3 +227,14 @@ docs/content-topics.md is the topic map from section 10.1. Michael asked for it 
 ## Wrap-up before a new session (2026-10-21)
 
 Brought the plan, the handoff and the README up to date with the Phase 0 research: the plan's status line, the Semrush mentions (Michael chose not to use the work account) and the 69,885 figure now say what happened. The handoff has a new section 7 on where things stand, including the unresolved npm run dev problem on Michael's machine. Pushed main to GitHub for the first time.
+
+## Live numbers replaced with "Working by ear" (2026-12-02)
+
+Michael chose to drop the live numbers before launch so there are no extra APIs to set up. The home page strip is now "Working by ear": screen reader, listening speed, monitors in use and the test count, each with a source. src/components/content/MetricsStrip.astro became FactStrip.astro and takes its items as props.
+
+Removed: src/lib/metrics, src/pages/api/metrics.ts, scripts/snapshot-metrics.ts, src/data/metrics-snapshot.json, the cron in vercel.json, the metricKey field on project stats, and the Search Console, FF Beacon and deploy hook variables in .env.example. The colophon, the mjwalsh.net project page, the handoff and the plan say so.
+
+- Decision: "days since last post" went too. It was baked in at build and only stayed right because the nightly cron rebuilt the site.
+- Decision: the speech rate is a measured figure. NVDA's oneCore driver maps rate 0 to 100 onto 0.5 to 1.5 times the voice's speed with rate boost off, so rate 70 is 1.2 times. Microsoft David read a 255-word passage at that speed in 68.5 seconds: 223 words a minute, shown as 220.
+- The test count is still written in by scripts/postbuild.mjs after each build.
+- CRON_SECRET stays because the contact form uses it as the IP hash salt. The site_metrics table stays in Supabase, unused.

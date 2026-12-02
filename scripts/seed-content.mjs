@@ -124,7 +124,6 @@ const projects = [
         label: "Search Console impressions, last 90 days",
         source: "Google Search Console, re-pulled before publishing",
         asOf: DATE,
-        metricKey: "ffbeacon_gsc_impressions_90d",
       },
     ],
   },
@@ -175,8 +174,8 @@ const projects = [
     status: "this site",
     stack: [
       ["Astro", "Static pages, content collections, the image and font pipelines"],
-      ["Supabase", "Live metrics, contact form backup, newsletter mirror"],
-      ["Vercel", "Hosting, the two functions, the nightly metrics cron"],
+      ["Supabase", "Contact form backup, newsletter mirror"],
+      ["Vercel", "Hosting, the contact and newsletter functions"],
       ["Resend", "Contact form mail"],
       ["Google Analytics 4", "Traffic, loaded after the page is interactive"],
     ],
@@ -193,7 +192,7 @@ function projectFile(p) {
     ? p.stats
         .map(
           (s) =>
-            `  - value: "${s.value}"\n    label: "${s.label}"\n    source: "${s.source}"\n    asOf: ${s.asOf}${s.metricKey ? `\n    metricKey: ${s.metricKey}` : ""}`,
+            `  - value: "${s.value}"\n    label: "${s.label}"\n    source: "${s.source}"\n    asOf: ${s.asOf}`,
         )
         .join("\n")
     : "";

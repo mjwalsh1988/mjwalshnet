@@ -1,0 +1,68 @@
+---
+// A strip of short facts, each with its source. Nothing here is fetched: the
+// values are passed in. An item with a key gets data attributes so
+// scripts/postbuild.mjs can write in a figure it can only count after the
+// build, such as the number of tests.
+interface Props {
+  title: string;
+  items: { label: string; value: string; source: string; key?: string }[];
+}
+const { title, items } = Astro.props;
+---
+
+<section class="facts" aria-labelledby="facts-title">
+  <h2 id="facts-title" class="eyebrow">{title}</h2>
+  <dl class="facts__list">
+    {
+      items.map((item) => (
+        <div class="facts__item">
+          <dt>{item.label}</dt>
+          <dd>
+            <span class="facts__value" data-metric-value={item.key}>
+              {item.value}
+            </span>
+            <span class="facts__source" data-metric-source={item.key}>
+              Source: {item.source}
+            </span>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<style>
+  /* The facts share one row when there is room; a short last row stretches to fill instead of leaving a gap. */
+  .facts__list {
+    margin: var(--space-4) 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+  .facts__item {
+    flex: 1 1 11rem;
+    min-width: 0;
+    padding-top: var(--space-3);
+    border-top: 2px solid currentColor;
+  }
+  .facts__item dt {
+    font-size: var(--step--1);
+    color: var(--fg-muted);
+  }
+  .facts__item dd {
+    margin: var(--space-2) 0 0;
+    display: grid;
+    gap: var(--space-1);
+  }
+  .facts__value {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    line-height: 1;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .facts__source {
+    font-size: var(--step--1);
+    color: var(--fg-muted);
+  }
+</style>

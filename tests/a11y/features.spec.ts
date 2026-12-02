@@ -111,19 +111,14 @@ test.describe("charts", () => {
   });
 });
 
-test.describe("live numbers", () => {
-  test("the home page shows figures with a source and a refresh note", async ({ page }) => {
+test.describe("working by ear", () => {
+  test("the home page shows each fact with its source", async ({ page }) => {
     await page.goto("/");
-    const strip = page.getByRole("region", { name: "Live numbers" });
-    await expect(strip).toContainText("Automated tests");
-    await expect(strip).toContainText("Source:");
-    await expect(strip).toContainText("refreshed daily");
-    await expect(strip).toContainText("Days since last post");
-  });
-
-  test("the metrics function refuses calls without the secret", async ({ request }) => {
-    const res = await request.get("/api/metrics");
-    expect([401, 503]).toContain(res.status());
+    const strip = page.getByRole("region", { name: "Working by ear" });
+    await expect(strip).toContainText("NVDA");
+    await expect(strip).toContainText("Words a minute I listen at");
+    await expect(strip).toContainText("Automated tests on this site");
+    await expect(strip.getByText("Source:")).toHaveCount(4);
   });
 });
 

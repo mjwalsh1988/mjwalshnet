@@ -3,13 +3,34 @@
 // blocks with one real number each, and the compact story timeline.
 import { Picture } from "astro:assets";
 import { formatDate, projectPath, type Project } from "../../lib/content";
-import MetricsStrip from "../content/MetricsStrip.astro";
+import FactStrip from "../content/FactStrip.astro";
 
 interface Props {
   projects: Project[];
-  daysSinceLastPost?: number;
 }
-const { projects, daysSinceLastPost } = Astro.props;
+const { projects } = Astro.props;
+
+// How the work gets done without sight. The speech rate was measured on
+// 2026-12-02: NVDA's rate 70 with rate boost off is 1.2 times the voice's
+// normal speed, and Microsoft David read a 255-word passage at that speed in
+// 68.5 seconds, which is 223 words a minute. Measure again if the rate changes.
+// The test count here is a fallback; scripts/postbuild.mjs writes in the real
+// count after every build.
+const byEar = [
+  { label: "Screen reader", value: "NVDA", source: "My desk" },
+  {
+    label: "Words a minute I listen at",
+    value: "220",
+    source: "NVDA rate 70, Microsoft David voice, timed December 2, 2026",
+  },
+  { label: "Monitors in use", value: "0", source: "My desk" },
+  {
+    key: "automated_tests",
+    label: "Automated tests on this site",
+    value: "210",
+    source: "This repository, counted at build",
+  },
+];
 
 // The beats on record (section 6.3), in order. Michael's chapters tell the rest.
 const beats = [
@@ -86,27 +107,7 @@ const beats = [
     </p>
 
     <div class="metrics-wrap">
-      <MetricsStrip
-        title="Live numbers"
-        compact
-        keys={[
-          "ffbeacon_gsc_impressions_total",
-          "ffbeacon_leagues_synced",
-          "ffbeacon_gsc_clicks_total",
-          "automated_tests",
-        ]}
-        extra={
-          daysSinceLastPost === undefined
-            ? []
-            : [
-                {
-                  label: "Days since last post",
-                  value: String(daysSinceLastPost),
-                  source: "The blog",
-                },
-              ]
-        }
-      />
+      <FactStrip title="Working by ear" items={byEar} />
     </div>
 
     <section class="beats" aria-labelledby="beats-title">

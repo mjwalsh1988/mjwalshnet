@@ -129,6 +129,8 @@ Project frontmatter adds: url, role (list), year, stack (list of name and use), 
 
 Resume data lives in one typed file (src/data/resume.ts following the JSON Resume schema) and renders the HTML page, the PDF and the JSON endpoint from the same source, so they can never drift. Section 7.5 has the facts that file starts from.
 
+Update, 2026-12-02: the live numbers were dropped before launch. The home page strip is now "Working by ear", a set of typed facts with no data source, and the metrics function, cron, deploy hook and snapshot are gone. Every later mention of them in this plan is history. The original text follows.
+
 Live numbers (section 6.6) live in Supabase and are read at build time with a fallback to the last committed snapshot, so a database outage never breaks a deploy.
 
 ## 5. Design direction
